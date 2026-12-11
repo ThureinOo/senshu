@@ -8,6 +8,9 @@ commands:
       bloodhound-python -u sec_user -p 'P@ssw0rd' -d senshu.local -ns 10.10.10.27 --dns-tcp -c All --zip
       nxc ldap 10.10.10.27 -u sec_user -p 'P@ssw0rd' --bloodhound --collection All
 
+      # bloodyAD — LDAP-only BH collection (no SMB needed, useful through restricted tunnels)
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 get bloodhound
+
       # SharpHound from Windows
       .\SharpHound.exe -c All --zip
 

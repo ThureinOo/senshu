@@ -22,6 +22,25 @@ commands:
       # bloodyAD — arbitrary LDAP search
       bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 get search --filter '(sAMAccountName=targetuser)'
 
+      # bloodyAD — BloodHound collection via LDAP only (works through SOCKS tunnels)
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 get bloodhound
+
+      # bloodyAD — DNS records readable by current user
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 get dnsDump
+
+      # bloodyAD — full nested group membership for a user
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 get membership sec_user
+
+      # bloodyAD — list objects in a container by type (otype: user, computer, group, ou, domain, container, gpo)
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 get children 'CN=Users,DC=senshu,DC=local' --otype user
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 get children 'DC=senshu,DC=local' --otype ou
+
+      # bloodyAD — enumerate deleted objects (retain attributes until tombstone lifetime expires)
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 get search --filter '(isDeleted=TRUE)' -c 1.2.840.113556.1.4.2064 -c 1.2.840.113556.1.4.2065
+
+      # bloodyAD — restore deleted object back to original OU with group memberships intact
+      bloodyAD -d senshu.local -u sec_user -p 'P@ssw0rd' --host 10.10.10.27 set restore targetuser
+
       # PowerView
       Import-Module .\PowerView.ps1
       Get-DomainUser | Select-Object samaccountname, memberof, description
