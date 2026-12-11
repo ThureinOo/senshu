@@ -37,6 +37,7 @@ techniques:
   - Ticket_Forgery
 references:
   - https://github.com/CravateRouge/bloodyAD
+  - https://seriotonctf.github.io/BloodyAD-Cheatsheet/
   - https://github.com/fortra/impacket
   - https://www.netexec.wiki/
   - https://adsecurity.org/?p=3592

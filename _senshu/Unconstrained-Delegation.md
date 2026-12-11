@@ -55,4 +55,5 @@ references:
   - https://github.com/leechristensen/SpoolSample
   - https://github.com/p0dalirius/Coercer
   - https://github.com/CravateRouge/bloodyAD
+  - https://seriotonctf.github.io/BloodyAD-Cheatsheet/
 ---

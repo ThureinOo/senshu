@@ -397,4 +397,5 @@ references:
   - https://github.com/Kevin-Robertson/Powermad
   - https://happycamper84.medium.com/dangerous-rights-cheatsheet-33e002660c1d
   - https://www.thehacker.recipes/ad/movement/dacl
+  - https://seriotonctf.github.io/BloodyAD-Cheatsheet/
 ---

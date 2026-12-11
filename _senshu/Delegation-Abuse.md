@@ -60,6 +60,7 @@ references:
   - https://github.com/fortra/impacket
   - https://github.com/GhostPack/Rubeus
   - https://github.com/CravateRouge/bloodyAD
+  - https://seriotonctf.github.io/BloodyAD-Cheatsheet/
   - https://book.hacktricks.wiki/en/windows-hardening/active-directory-methodology/resource-based-constrained-delegation.html
   - https://book.hacktricks.wiki/en/windows-hardening/active-directory-methodology/constrained-delegation.html
 ---
