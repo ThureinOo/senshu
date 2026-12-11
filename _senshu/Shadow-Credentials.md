@@ -33,5 +33,7 @@ techniques:
 references:
   - https://github.com/ly4k/Certipy
   - https://github.com/eladshamir/Whisker
+  - https://github.com/GhostPack/Rubeus
   - https://github.com/CravateRouge/bloodyAD
+  - https://posts.specterops.io/shadow-credentials-abusing-key-trust-account-mapping-for-takeover-8ee1a53566ab
 ---

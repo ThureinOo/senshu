@@ -66,6 +66,7 @@ references:
   - https://github.com/BloodHoundAD/BloodHound
   - https://github.com/BloodHoundAD/SharpHound
   - https://github.com/PowerShellMafia/PowerSploit/tree/master/Recon
+  - https://github.com/CravateRouge/bloodyAD
   - https://www.netexec.wiki/
   - https://github.com/61106960/adPEAS
 ---

@@ -26,7 +26,8 @@ services:
 techniques:
   - Credential_Theft
 references:
-  - https://book.hacktricks.wiki/en/windows-hardening/active-directory-methodology/laps.html
+  - https://github.com/CravateRouge/bloodyAD
   - https://www.netexec.wiki/
   - https://github.com/p0dalirius/pyLAPS
+  - https://book.hacktricks.wiki/en/windows-hardening/active-directory-methodology/laps.html
 ---

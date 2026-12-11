@@ -36,5 +36,7 @@ techniques:
   - Delegation_Abuse
 references:
   - https://github.com/CravateRouge/bloodyAD
+  - https://github.com/fortra/impacket
   - https://www.akamai.com/blog/security-research/abusing-dmsa-for-privilege-escalation-in-active-directory
+  - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2025-29810
 ---

@@ -38,6 +38,7 @@ techniques:
 references:
   - https://github.com/CravateRouge/bloodyAD
   - https://github.com/fortra/impacket
+  - https://www.netexec.wiki/
   - https://adsecurity.org/?p=3592
   - https://book.hacktricks.wiki/en/windows-hardening/active-directory-methodology/rodc.html
 ---

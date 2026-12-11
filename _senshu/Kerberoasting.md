@@ -70,5 +70,6 @@ techniques:
 references:
   - https://github.com/fortra/impacket
   - https://github.com/GhostPack/Rubeus
+  - https://github.com/CravateRouge/bloodyAD
   - https://www.netexec.wiki/
 ---

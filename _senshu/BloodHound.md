@@ -28,5 +28,6 @@ techniques:
 references:
   - https://github.com/BloodHoundAD/BloodHound
   - https://github.com/dirkjanm/BloodHound.py
+  - https://github.com/CravateRouge/bloodyAD
   - https://www.netexec.wiki/
 ---

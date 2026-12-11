@@ -394,5 +394,7 @@ references:
   - https://github.com/CravateRouge/bloodyAD
   - https://github.com/PowerShellMafia/PowerSploit/blob/master/Recon/PowerView.ps1
   - https://github.com/fortra/impacket
+  - https://github.com/Kevin-Robertson/Powermad
   - https://happycamper84.medium.com/dangerous-rights-cheatsheet-33e002660c1d
+  - https://www.thehacker.recipes/ad/movement/dacl
 ---
